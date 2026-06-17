@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f5f1e8;
+  --paper-deep: #ede6d3;
+  --paper-soft: #faf7ee;
+  --ink: #1a1714;
+  --ink-soft: #5c544a;
+  --ink-mute: #8c8275;
+  --ink-line: #d8cfb8;
+  --terracotta: #c8553d;
+  --terracotta-deep: #a8412c;
+  --sage: #6b7a5a;
+  --plum: #7a4b5b;
+  --en: #2e4a6b;
+  --jp: #b83a4b;
+  --kr: #b88a4b;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-feature-settings: 'ss01' on, 'cv11' on;
+}
+
+/* 纸张纹理背景 */
+.paper-bg {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(200, 85, 61, 0.04) 0, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(46, 74, 107, 0.05) 0, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(26, 23, 20, 0.02) 0, transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.07 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+  background-size: auto, auto, auto, 220px 220px;
+}
+
+.paper-card {
+  background-color: var(--paper-soft);
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(200, 85, 61, 0.04) 0, transparent 35%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.05 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  background-size: auto, 180px 180px;
+}
+
+.paper-deep {
+  background-color: var(--paper-deep);
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(184, 58, 75, 0.05) 0, transparent 40%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.06 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  background-size: auto, 200px 200px;
+}
+
+/* 章节编号样式 */
+.editorial-num {
+  font-family: 'Fraunces', serif;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  letter-spacing: -0.02em;
+}
+
+/* 印刷下划线 */
+.underline-mark {
+  background-image: linear-gradient(transparent 70%, rgba(200, 85, 61, 0.35) 70%, rgba(200, 85, 61, 0.35) 92%, transparent 92%);
+}
+
+/* 印章 */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--terracotta);
+  color: var(--paper);
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
+  font-weight: 700;
+  padding: 0.5rem 0.7rem;
+  border-radius: 4px;
+  position: relative;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--terracotta);
+}
+.seal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.18 0'/></filter><rect width='80' height='80' filter='url(%23n)'/></svg>");
+  background-size: 80px 80px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-mute);
+  border: 2px solid var(--paper-deep);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-soft);
+}
+
+/* 选中样式 */
+::selection {
+  background: var(--terracotta);
+  color: var(--paper);
+}
+
+/* 按钮 ink-press 效果 */
+.btn-ink {
+  transition: all 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-ink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(200, 85, 61, 0.25) 0, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.btn-ink:hover::after {
+  opacity: 1;
+}
+
+/* 字符浮现动画 */
+@keyframes ink-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ink-rise > * {
+  animation: ink-rise 0.6s cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
+}
+
+/* 脉动波形 */
+@keyframes pulse-bar {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  animation: pulse-bar 1s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* 烧灼边缘 */
+.burnt-edge {
+  --r: 8px;
+  mask:
+    radial-gradient(var(--r) at var(--r) 50%, #0000 98%, #000) 0 0/100% 24px no-repeat,
+    linear-gradient(#000 0 0) 50% 50%/calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat,
+    conic-gradient(#000 0 0) 0 0/calc(2 * var(--r)) calc(2 * var(--r)) round;
+}
+
+/* 雷达图多边形动画 */
+@keyframes polygon-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.radar-polygon {
+  stroke-dasharray: 1000;
+  animation: polygon-draw 1.2s ease-out 0.2s backwards;
+}
+
+/* 字符打散 */
+.split-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.4em);
+  animation: char-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes char-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 输入框样式 */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+textarea {
+  font-family: inherit;
+}
+
+input:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+}
+
+/* 隐藏滚动条但保持可滚动 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
